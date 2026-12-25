@@ -18,19 +18,12 @@
 
 </div>
 
+<p align="center"><a href="docs/assets/distribution-architecture.svg"><img src="docs/assets/distribution-architecture.svg" width="100%" alt="Certificate renewal, package creation, server authorization and client refresh architecture"></a></p>
+<p align="center"><sub>Source-derived distribution flow; no real certificate or credentials are displayed.</sub></p>
+
 ## Overview
 
 CertDeliver automates the distribution of SSL certificates from a central server to multiple client machines. When certbot renews your certificates, CertDeliver packages them and makes them available for clients to download automatically.
-
-```
-┌─────────────────┐     ┌─────────────────┐     ┌─────────────────┐
-│   Certbot       │────▶│  CertDeliver    │────▶│   Client 1      │
-│   (renewal)     │     │  Server         │     │   (nginx/xray)  │
-└─────────────────┘     └─────────────────┘     ├─────────────────┤
-                                                │   Client 2      │
-                                                │   (nginx/xray)  │
-                                                └─────────────────┘
-```
 
 ## Features
 

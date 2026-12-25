@@ -18,19 +18,12 @@
 
 </div>
 
+<p align="center"><a href="docs/assets/distribution-architecture.svg"><img src="docs/assets/distribution-architecture.svg" width="100%" alt="Certificate renewal, package creation, server authorization and client refresh architecture"></a></p>
+<p align="center"><sub>根据项目源码绘制的证书分发流程，不包含真实证书或凭据。</sub></p>
+
 ## 项目简介
 
 CertDeliver 可以自动将 SSL 证书从中心服务器分发到多台客户端机器。当 certbot 更新证书后，CertDeliver 会自动打包证书并让客户端自动下载。
-
-```
-┌─────────────────┐     ┌─────────────────┐     ┌─────────────────┐
-│   Certbot       │────▶│  CertDeliver    │────▶│   客户端 1      │
-│   (证书更新)     │     │  服务器         │     │   (nginx/xray)  │
-└─────────────────┘     └─────────────────┘     ├─────────────────┤
-                                                │   客户端 2      │
-                                                │   (nginx/xray)  │
-                                                └─────────────────┘
-```
 
 ## 功能特点
 
